@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Square Clicker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Big-number support for infinite scaling -->
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <header>
+    <h1>Square Clicker</h1>
+    <p class="subtitle">Originally created on CodeTorch • Rebuilt in JS</p>
+  </header>
+
+  <main class="game-container">
+    <!-- Left / Center: Clickable Square & Stats -->
+    <section class="click-zone">
+      <div class="stats-panel">
+        <div class="main-stat"><span id="squares-count">0</span> Squares</div>
+        <div class="sub-stat"><span id="sps-count">0</span> Squares / sec</div>
+        <div class="sub-stat">Click Power: +<span id="click-power">1</span></div>
+      </div>
+
+      <!-- The Clickable Square (styled like your avatar) -->
+      <button id="main-square" aria-label="Click Square">
+        <div class="sq-quadrant top-left"></div>
+        <div class="sq-quadrant top-right"></div>
+        <div class="sq-quadrant bottom-left"></div>
+        <div class="sq-quadrant bottom-right"></div>
+      </button>
+
+      <!-- Prestige Reset Box -->
+      <div class="prestige-panel">
+        <h3>Dimension Shift</h3>
+        <p>Reset your Squares & upgrades for permanent multipliers.</p>
+        <button id="prestige-btn" disabled>
+          Need 1.00e9 Squares (+<span id="prestige-gain">0</span> Square Cores)
+        </button>
+        <div class="sub-stat">Square Cores: <span id="prestige-points">0</span> (<span id="prestige-mult">1.00</span>x boost)</div>
+      </div>
+    </section>
+
+    <!-- Right: Upgrades Shop -->
+    <section class="shop-zone">
+      <h2>Upgrades</h2>
+      <div id="upgrades-list" class="upgrades-list">
+        <!-- Upgrades will be dynamically rendered by game.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="save-controls">
+      <button id="save-btn">Save Game</button>
+      <button id="export-btn">Export Save</button>
+      <button id="import-btn">Import Save</button>
+      <button id="reset-btn" class="danger">Hard Reset</button>
+    </div>
+    <p class="credits">Made by square-fan64 • <a href="https://codetorch.net" target="_blank">CodeTorch Profile</a></p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
+style
